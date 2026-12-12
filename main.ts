@@ -1,1 +1,2 @@
-f=require('fs');[i]=f.globSync('/input/*');f.writeFileSync('/output/'+i.slice(7,-2)+'out',(f.readFileSync(i)+'').replace(/.*\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
+let f=require("fs"),p="/input/",[n]=f.readdirSync(p);
+f.writeFileSync(`/output/${n.slice(0,-2)}out`,(f.readFileSync(p+n)+"").replace(/(\w)\1*/g,m=>m.length+m[0]).replace(/.*\n/,""))
